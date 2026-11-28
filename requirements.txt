@@ -1,0 +1,22 @@
+#core llm + langchain ecosystem
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+requests>=2.31.0
+langchainhub
+
+#visualization
+streamlit
+
+#Tavily API
+langchain-tavily
+
+#web scrapping
+beautifulsoup4==4.15.0
+readability-lxml==0.9
+trafilatura==2.4.0
+requests==2.34.2
+lxml==6.2.0
+
+# Environment variables
+python-dotenv
