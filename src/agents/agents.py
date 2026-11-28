@@ -1,7 +1,7 @@
 
 from langchain.agents import create_agent
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.prompts import PromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from src.tools.tools import web_search, scrape_url
 import certifi
@@ -23,22 +23,20 @@ llm = ChatGoogleGenerativeAI(
 # 1st agent: Search Agent
 def build_search_agent():
     return create_agent(
-        llm=llm,
+        model=llm,
         tools=[web_search],
-        verbose=True,
     )
 
 # 2nd agent: Scrape Agent
 def build_reader_agent():
     return create_agent(
-        llm=llm,
+        model=llm,
         tools=[scrape_url],
-        verbose=True,
     )
 
 #writer chain 
 
-writer_prompt = PromptTemplate.from_messages([
+writer_prompt = ChatPromptTemplate.from_messages([
     ("system", "You are an expert research writer. Write clear, structured and insightful reports."),
     ("human", """Write a detailed research report on the topic below.
 
@@ -61,7 +59,7 @@ writer_chain = writer_prompt | llm | StrOutputParser()
 
 #critic_chain 
 
-critic_prompt = PromptTemplate.from_messages([
+critic_prompt = ChatPromptTemplate.from_messages([
      ("system", "You are a sharp and constructive research critic. Be honest and specific."),
     ("human", """Review the research report below and evaluate it strictly.
 
