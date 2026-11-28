@@ -9,7 +9,7 @@ langchainhub
 streamlit
 
 #Tavily API
-langchain-tavily
+tavily-python==0.8.5
 
 #web scrapping
 beautifulsoup4==4.15.0
@@ -20,3 +20,6 @@ lxml==6.2.0
 
 # Environment variables
 python-dotenv
+
+#logging / debugging (optional but recommended)
+rich>=13.7.0
